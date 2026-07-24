@@ -1349,8 +1349,9 @@
             }
 
             if (!response.ok) {
-                throw new Error(data.error || `[خطأ: ${response.status}] فشل طلب الخدمة`);
-            }
+                let detail;
+                try { detail = JSON.stringify(data); } catch (e2) { detail = String(data); }
+                throw new Error(`[خطأ: ${response.status}] ${detail}`);
 
             if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
                 return data.candidates[0].content.parts[0].text;
