@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LB Media | تصميم مواقع احترافية تزيد مبيعاتك</title>
+    <meta name="description" content="نصمم مواقع إلكترونية عصرية واحترافية تساعدك في بناء الثقة وتحويل الزوار إلى عملاء دائمين خلال أقل من 24 ساعة.">
+    <meta name="keywords" content="تصميم مواقع, LB Media, زيادة المبيعات, مواقع احترافية, لبنان, التسويق الرقمي">
+    <meta property="og:title" content="LB Media | تصميم مواقع احترافية عالية التحويل">
+    <meta property="og:description" content="اجعل عملك ينمو بموقع إلكتروني عصري يزيد مبيعاتك. تجربة مجانية لمدة يومين وتسليم خلال 24 ساعة.">
+    <meta property="og:type" content="website">
+    
+    <!-- Security Headers via Meta -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0B6BFF;
+            --primary-hover: #0056D6;
+            --accent: #4DA3FF;
+            --light: #F5F9FF;
+            --dark: #111827;
+            --dark-card: #1F2937;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-600: #4B5563;
+            --gray-400: #9CA3AF;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-sm: 0 4px 6px -1px rgba(11, 107, 255, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(11, 107, 255, 0.08);
+            --shadow-lg: 0 20px 35px -10px rgba(11, 107, 255, 0.12);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 32px;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* RESET & BASE */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAFCFF;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            font-weight: 400;
+        }
+
+        [lang="en"] body {
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* MOUSE GLOW EFFECT */
+        .mouse-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(77, 163, 255, 0.08) 0%, rgba(11, 107, 255, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* SCROLL PROGRESS BAR */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            z-index: 10000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* LOADING SCREEN */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 99999;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .loader-wrapper.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .loader-logo span {
+            color: var(--primary);
+        }
+
+        .loader-bar {
+            width: 140px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            animation: loading 1.5s infinite ease-in-out;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            50% { left: 0%; }
+            100% { left: 100%; }
+        }
+
+        /* UTILITIES & CONTAINER */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 90px 0;
+            position: relative;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* TYPOGRAPHY */
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            background: rgba(11, 107, 255, 0.08);
+            border: 1px solid rgba(11, 107, 255, 0.18);
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--gray-600);
+            max-width: 580px;
+            margin: 0 auto 40px;
+            font-weight: 400;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            outline: none;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #0052CC 100%);
+            color: var(--white);
+            box-shadow: 0 8px 20px -4px rgba(11, 107, 255, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px -4px rgba(11, 107, 255, 0.5);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+            box-shadow: 0 8px 20px -4px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1EBE5D;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px -4px rgba(37, 211, 102, 0.5);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lang-switch {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lang-switch:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 90px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 10% 20%, rgba(77, 163, 255, 0.06) 0%, rgba(255, 255, 255, 0) 50%),
+                        radial-gradient(circle at 90% 80%, rgba(11, 107, 255, 0.04) 0%, rgba(255, 255, 255, 0) 50%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--white);
+            border: 1px solid rgba(11, 107, 255, 0.18);
+            box-shadow: var(--shadow-sm);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 18px;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 520px;
+            font-weight: 400;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* MOCKUP */
+        .mockup-wrapper { position: relative; }
+        .mockup-container {
+            width: 100%;
+            height: 360px;
+            background: #0D1117;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .mockup-header {
+            height: 36px;
+            background: #161B22;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mockup-dots { display: flex; gap: 6px; }
+        .mockup-dot { width: 9px; height: 9px; border-radius: 50%; }
+        .mockup-dot.red { background: #FF5F56; }
+        .mockup-dot.yellow { background: #FFBD2E; }
+        .mockup-dot.green { background: #27C93F; }
+        .mockup-url { background: #0D1117; padding: 3px 12px; border-radius: 5px; font-size: 0.7rem; color: #8B949E; font-family: monospace; }
+        .mockup-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 16px; background: linear-gradient(180deg, #0D1117 0%, #161B22 100%); }
+        .mockup-hero-line { height: 14px; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 4px; width: 65%; }
+        .mockup-subline { height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; width: 85%; }
+        .mockup-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+        .mockup-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .mockup-card-icon { width: 26px; height: 26px; border-radius: 6px; background: rgba(11, 107, 255, 0.2); }
+        .mockup-card-text { height: 6px; background: rgba(255, 255, 255, 0.15); border-radius: 3px; width: 80%; }
+
+        /* AI GENERATOR SECTION */
+        .ai-generator {
+            background: linear-gradient(180deg, #FAFCFF 0%, #F0F6FF 100%);
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .ai-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-lg);
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .ai-input-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .ai-textarea {
+            width: 100%;
+            height: 110px;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-300);
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            resize: none;
+            transition: var(--transition);
+        }
+
+        .ai-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(11, 107, 255, 0.15);
+        }
+
+        .ai-preview-frame {
+            width: 100%;
+            height: 480px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            display: none;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-top: 24px;
+        }
+
+        .ai-preview-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .ai-status {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            margin-top: 10px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .ai-conversion-box {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            background: rgba(11, 107, 255, 0.05);
+            border: 1px dashed var(--primary);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        /* BENEFITS & SECTIONS */
+        .benefits { background: var(--white); }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .card-benefit { background: var(--white); border: 1px solid var(--gray-200); padding: 32px 24px; border-radius: var(--radius-md); transition: var(--transition); }
+        .card-benefit:hover { transform: translateY(-4px); border-color: rgba(11, 107, 255, 0.3); box-shadow: var(--shadow-md); }
+        .benefit-icon-wrapper { width: 50px; height: 50px; border-radius: 14px; background: rgba(11, 107, 255, 0.08); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 20px; }
+        .benefit-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+        .benefit-desc { color: var(--gray-600); font-size: 0.95rem; line-height: 1.6; }
+
+        .why-us { background: var(--light); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .why-card { background: var(--white); border: 1px solid var(--gray-200); padding: 24px; border-radius: var(--radius-md); display: flex; align-items: flex-start; gap: 16px; transition: var(--transition); }
+        .why-check { width: 36px; height: 36px; border-radius: 50%; background: rgba(11, 107, 255, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+        .why-text { font-size: 1rem; font-weight: 600; color: var(--dark); }
+
+        .stats { background: linear-gradient(135deg, var(--dark) 0%, #1A2332 100%); color: var(--white); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; text-align: center; }
+        .stat-number { font-size: 2.8rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .stat-label { font-size: 0.95rem; color: var(--gray-300); }
+
+        .testimonials { background: var(--light); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .testimonial-card { background: var(--white); border: 1px solid var(--gray-200); padding: 28px; border-radius: var(--radius-md); display: flex; flex-direction: column; justify-content: space-between; }
+        .stars { color: #FFC107; margin-bottom: 14px; font-size: 0.9rem; display: flex; gap: 4px; }
+        .quote { font-size: 0.95rem; color: var(--dark); line-height: 1.6; margin-bottom: 20px; }
+        .author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+        /* FAQ ACCORDION CLEAN STABLE */
+        .faq { background: var(--white); }
+        .faq-wrapper { max-width: 750px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        .faq-item { border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); }
+        .faq-item.active { border-color: var(--primary); }
+        .faq-header { padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; font-size: 1rem; color: var(--dark); }
+        .faq-icon { width: 26px; height: 26px; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: transform 0.3s ease; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); background: var(--primary); color: var(--white); }
+        .faq-body { display: none; padding: 0 24px 20px; color: var(--gray-600); font-size: 0.95rem; line-height: 1.6; }
+        .faq-item.active .faq-body { display: block; border-top: 1px solid var(--gray-100); padding-top: 14px; }
+
+        /* FINAL CTA */
+        .final-cta { background: linear-gradient(135deg, var(--dark) 0%, #0F172A 100%); color: var(--white); text-align: center; padding: 80px 0; }
+        .cta-title { font-size: 2.3rem; font-weight: 700; margin-bottom: 16px; }
+        .cta-desc { font-size: 1.05rem; color: var(--gray-300); max-width: 500px; margin: 0 auto 32px; }
+
+        /* FOOTER MINIMAL */
+        .footer { background: #0B0F17; color: var(--gray-400); padding: 40px 0 25px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .footer-logo { font-size: 1.6rem; font-weight: 700; color: var(--white); text-align: center; margin-bottom: 12px; }
+        .footer-bottom { text-align: center; font-size: 0.85rem; }
+
+        /* SCROLL TO TOP */
+        .scroll-top { position: fixed; bottom: 24px; left: 24px; width: 42px; height: 42px; border-radius: 50%; background: var(--white); color: var(--dark); box-shadow: var(--shadow-md); border: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 99; opacity: 0; visibility: hidden; transition: var(--transition); }
+        [lang="en"] .scroll-top { left: auto; right: 24px; }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+
+        /* CHATBOT STYLING */
+        .chatbot-toggler {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 54px;
+            height: 54px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(11, 107, 255, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            border: none;
+        }
+        [lang="en"] .chatbot-toggler { right: auto; left: 24px; }
+        .chatbot-toggler:hover { transform: scale(1.08); background: var(--primary-hover); }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 90px;
+            right: 24px;
+            width: 350px;
+            max-width: 90vw;
+            height: 480px;
+            max-height: 80vh;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.95);
+            transition: var(--transition);
+        }
+        [lang="en"] .chatbot-container { right: auto; left: 24px; }
+        .chatbot-container.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .chat-header {
+            background: var(--dark);
+            color: var(--white);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .chat-header-title { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+        .chat-header-status { width: 8px; height: 8px; background: #10B981; border-radius: 50%; display: inline-block; }
+        .chat-close-btn { background: none; border: none; color: var(--gray-400); font-size: 1.1rem; cursor: pointer; transition: var(--transition); }
+        .chat-close-btn:hover { color: var(--white); }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #FAFCFF;
+        }
+
+        .chat-msg {
+            max-width: 82%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .chat-msg.bot {
+            background: var(--white);
+            color: var(--dark);
+            border: 1px solid var(--gray-200);
+            align-self: flex-start;
+            border-bottom-right-radius: 4px;
+        }
+        [lang="en"] .chat-msg.bot { border-bottom-right-radius: 14px; border-bottom-left-radius: 4px; }
+        .chat-msg.user {
+            background: var(--primary);
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-left-radius: 4px;
+        }
+        [lang="en"] .chat-msg.user { border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; }
+
+        .chat-quick-replies {
+            padding: 8px 12px;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            background: var(--white);
+            border-top: 1px solid var(--gray-100);
+        }
+        .quick-btn {
+            background: rgba(11, 107, 255, 0.08);
+            color: var(--primary);
+            border: 1px solid rgba(11, 107, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .quick-btn:hover { background: var(--primary); color: var(--white); }
+
+        .chat-input-area {
+            padding: 12px;
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 8px;
+        }
+        .chat-input {
+            flex: 1;
+            border: 1px solid var(--gray-200);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            outline: none;
+            font-family: inherit;
+        }
+        .chat-input:focus { border-color: var(--primary); }
+        .chat-send-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .chat-send-btn:hover { background: var(--primary-hover); }
+
+        /* REVEAL ANIMATION */
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVENESS */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 1.2rem; }
+            .section-padding { padding: 60px 0; }
+            .nav-menu { position: fixed; top: 0; right: -100%; width: 80%; height: 100vh; background: var(--white); flex-direction: column; justify-content: center; gap: 20px; box-shadow: -10px 0 30px rgba(0,0,0,0.1); transition: var(--transition); z-index: 1001; }
+            [lang="en"] .nav-menu { right: auto; left: -100%; }
+            .nav-menu.active { right: 0; }
+            [lang="en"] .nav-menu.active { left: 0; }
+            .menu-toggle { display: block; }
+            .hero { padding-top: 120px; padding-bottom: 60px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+            .hero-title { font-size: 1.85rem; }
+            .cta-title { font-size: 1.85rem; }
+            .mockup-container { height: 280px; }
+            .chatbot-container { width: calc(100vw - 32px); right: 16px; bottom: 85px; }
+            [lang="en"] .chatbot-container { left: 16px; right: auto; }
+            .ai-card { padding: 20px; }
+            .ai-preview-frame { height: 360px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MOUSE GLOW -->
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- LOADING SCREEN -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader-logo">LB<span>Media</span></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                LB Media<span class="logo-dot"></span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link active" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                <li><a href="#benefits" class="nav-link" data-ar="لماذا موقع؟" data-en="Why Website?">لماذا موقع؟</a></li>
+                <li><a href="#ai-generator" class="nav-link" data-ar="توليد موقعك" data-en="AI Generator">توليد موقعك</a></li>
+                <li><a href="#why-us" class="nav-link" data-ar="مميزاتنا" data-en="Features">مميزاتنا</a></li>
+                <li><a href="#testimonials" class="nav-link" data-ar="آراء العملاء" data-en="Testimonials">آراء العملاء</a></li>
+                <li><a href="#faq" class="nav-link" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="lang-switch" id="langToggle">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="langText">EN</span>
+                </button>
+                <a href="#ai-generator" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.88rem;" data-ar="ابدأ الآن" data-en="Start Now">ابدأ الآن</a>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span data-ar="تصاميم عصرية عالية التحويل" data-en="Modern High-Converting Designs">تصاميم عصرية عالية التحويل</span>
+                </div>
+                <h1 class="hero-title" data-ar="هدفنا تصميم موقع إلك بيساعدك تزيد مبيعاتك بطرق تسويقية عصرية." data-en="Our goal is to design a custom website that helps increase your sales using modern marketing methods.">
+                    هدفنا تصميم موقع إلك بيساعدك تزيد مبيعاتك بطرق تسويقية عصرية.
+                </h1>
+                <p class="hero-subtitle" data-ar="بدل ما تصرف مصاريك على حلول ما بتجيب نتيجة، منصممللك موقع احترافي بيخلي الزبون يفهم قيمة شغلك ويثق فيك فوراً." data-en="Instead of wasting money on non-converting solutions, we build a professional website that highlights your value and builds client trust before contact.">
+                    بدل ما تصرف مصاريك على حلول ما بتجيب نتيجة، منصممللك موقع احترافي بيخلي الزبون يفهم قيمة شغلك ويثق فيك فوراً.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="#ai-generator" class="btn btn-primary" data-ar="جرب ولّد موقعك مجاناً" data-en="Try AI Generator">
+                        <span>جرب ولّد موقعك مجاناً</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=96181531914" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-ar="تواصل معنا" data-en="Contact Us">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
+                        <span data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- MOCKUP -->
+            <div class="mockup-wrapper reveal">
+                <div class="mockup-container">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span class="mockup-dot red"></span>
+                            <span class="mockup-dot yellow"></span>
+                            <span class="mockup-dot green"></span>
+                        </div>
+                        <div class="mockup-url">lbmedia.agency</div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-hero-line"></div>
+                        <div class="mockup-subline"></div>
+                        <div class="mockup-cards">
+                            <div class="mockup-card">
+                                <div class="mockup-card-icon"></div>
+                                <div class="mockup-card-text"></div>
+                                <div class="mockup-card-text" style="width: 50%;"></div>
+                            </div>
+                            <div class="mockup-card">
+                                <div class="mockup-card-icon" style="background: rgba(77, 163, 255, 0.2);"></div>
+                                <div class="mockup-card-text"></div>
+                                <div class="mockup-card-text" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="section-padding benefits" id="benefits">
+        <div class="container text-center">
+            <div class="reveal">
+                <div class="section-tag" data-ar="القيمة الحقيقية" data-en="Real Value">القيمة الحقيقية</div>
+                <h2 class="section-title" data-ar="كيف بيساعدك الموقع بتكبير شغلك؟" data-en="How does a website help your business?">كيف بيساعدك الموقع بتكبير شغلك؟</h2>
+                <p class="section-desc" data-ar="أداة تسويقية شغالة لحسابك 24/7 بدون توقف." data-en="A complete marketing tool working for your business 24/7.">أداة تسويقية شغالة لحسابك 24/7 بدون توقف.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card-benefit reveal">
+                    <div class="benefit-icon-wrapper">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="benefit-title" data-ar="إقناع تلقائي للشراء" data-en="Automated Sales Pitch">إقناع تلقائي للشراء</h3>
+                    <p class="benefit-desc" data-ar="بدل ما يدخل الزبون يسألك عن كل التفاصيل، بيدخل على موقعك وبيفهم كل شيء بطريقة تسويقية بتقنعه يطلب فوراً." data-en="Instead of clients messaging immediately, they visit a professional site explaining everything to convince them to buy.">
+                        بدل ما يدخل الزبون يسألك عن كل التفاصيل، بيدخل على موقعك وبيفهم كل شيء بطريقة تسويقية بتقنعه يطلب فوراً.
+                    </p>
+                </div>
+
+                <div class="card-benefit reveal">
+                    <div class="benefit-icon-wrapper">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h3 class="benefit-title" data-ar="زيادة الثقة والمصداقية" data-en="Build Trust & Credibility">زيادة الثقة والمصداقية</h3>
+                    <p class="benefit-desc" data-ar="الموقع بيشيل كل الشكوك عند الزبون وبيزيد مصداقيتك عبر عرض تقييمات العملاء وأعمالك السابقة." data-en="The website removes doubts and builds credibility by displaying client reviews and portfolio.">
+                        الموقع بيشيل كل الشكوك عند الزبون وبيزيد مصداقيتك عبر عرض تقييمات العملاء وأعمالك السابقة.
+                    </p>
+                </div>
+
+                <div class="card-benefit reveal">
+                    <div class="benefit-icon-wrapper">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="benefit-title" data-ar="توفير الوقت والجهد" data-en="Save Time & Effort">توفير الوقت والجهد</h3>
+                    <p class="benefit-desc" data-ar="قسم الأسئلة الشائعة بيجاوب عن أكثر الأسئلة المتكررة وبيوفر عليك وقت وجهد الرد." data-en="A dedicated FAQ section answers most questions automatically to save your time.">
+                        قسم الأسئلة الشائعة بيجاوب عن أكثر الأسئلة المتكررة وبيوفر عليك وقت وجهد الرد.
+                    </p>
+                </div>
+
+                <div class="card-benefit reveal">
+                    <div class="benefit-icon-wrapper">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3 class="benefit-title" data-ar="مركز واحد لكل أعمالك" data-en="All-in-One Hub">مركز واحد لكل أعمالك</h3>
+                    <p class="benefit-desc" data-ar="كل شيء بحتاجه الزبون موجود بمكان واحد مرتب ومريح، وهيدا بيزيد فرصة الشراء." data-en="Everything the customer needs is in one place, increasing purchasing decisions.">
+                        كل شيء بحتاجه الزبون موجود بمكان واحد مرتب ومريح، وهيدا بيزيد فرصة الشراء.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI WEBSITE GENERATOR SECTION -->
+    <section class="section-padding ai-generator" id="ai-generator">
+        <div class="container text-center">
+            <div class="reveal">
+                <div class="section-tag" data-ar="توليد آلي فوري" data-en="Instant AI Generation">توليد آلي فوري</div>
+                <h2 class="section-title" data-ar="جرب ولّد موقعك مجاناً بالذكاء الاصطناعي" data-en="Try Generating Your Website with AI">جرب ولّد موقعك مجاناً بالذكاء الاصطناعي</h2>
+                <p class="section-desc" data-ar="اكتب باختصار طبيعة شغلك، ودع الذكاء الاصطناعي يبنيلك نموذج أولّي حَيّ بخلال ثواني!" data-en="Describe your business briefly, and let AI build a live prototype preview for you in seconds!">
+                    اكتب باختصار طبيعة شغلك، ودع الذكاء الاصطناعي يبنيلك نموذج أولّي حَيّ بخلال ثواني!
+                </p>
+            </div>
+
+            <div class="ai-card reveal">
+                <div class="ai-input-wrapper">
+                    <textarea class="ai-textarea" id="aiPrompt" placeholder="مثلاً: موقع لمحل بيتزا باللون الأحمر، فيه القائمة وزر طلب مباشر على الواتساب..." data-ar-placeholder="مثلاً: موقع لمحل بيتزا باللون الأحمر، فيه القائمة وزر طلب مباشر على الواتساب..." data-en-placeholder="Example: Modern pizza restaurant landing page with menu and WhatsApp order button..."></textarea>
+                    <div>
+                        <button class="btn btn-primary" id="aiGenerateBtn" style="padding: 14px 40px;">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span data-ar="ولّد الموقع الآن" data-en="Generate Website Now">ولّد الموقع الآن</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ai-status" id="aiStatus"></div>
+
+                <!-- PREVIEW CONTAINER -->
+                <div class="ai-preview-frame" id="aiPreviewFrame">
+                    <iframe id="aiIframe" title="AI Generated Website Preview"></iframe>
+                </div>
+
+                <!-- CONVERSION BOX -->
+                <div class="ai-conversion-box" id="aiConversionBox">
+                    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--dark);" data-ar="عجبك النموذج المبدئي؟" data-en="Like the initial prototype?">عجبك النموذج المبدئي؟</h3>
+                    <p style="font-size: 0.95rem; color: var(--gray-600); margin-bottom: 16px;" data-ar="تواصل معنا لنطوّره ونرفعه على دومينك الخاص بخلال أقل من 24 ساعة مع تجربة مجانية!" data-en="Contact us to polish it, optimize performance, and host it on your custom domain in under 24 hours with a free trial!">
+                        تواصل معنا لنطوّره ونرفعه على دومينك الخاص بخلال أقل من 24 ساعة مع تجربة مجانية!
+                    </p>
+                    <a href="https://api.whatsapp.com/send?phone=96181531914" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
+                        <span data-ar="اطلب هيدا الموقع عبر الواتساب" data-en="Order this site on WhatsApp">اطلب هيدا الموقع عبر الواتساب</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY LB MEDIA -->
+    <section class="section-padding why-us" id="why-us">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-tag" data-ar="ليه نحن؟" data-en="Why Us?">ليه نحن؟</div>
+                <h2 class="section-title" data-ar="ليه LB Media الخيار الأفضل لشغلك؟" data-en="Why LB Media is the best choice for you?">ليه LB Media الخيار الأفضل لشغلك؟</h2>
+                <p class="section-desc" data-ar="منضمنلك جودة عالية وتسليم سريع بدون كركبة وتعقيد." data-en="Guaranteeing high quality and fast experience without hassle.">منضمنلك جودة عالية وتسليم سريع بدون كركبة وتعقيد.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-check"><i class="fa-solid fa-check"></i></div>
+                    <div class="why-text" data-ar="تصاميم عصرية بتشد العين." data-en="Modern and attractive designs.">تصاميم عصرية بتشد العين.</div>
+                </div>
+
+                <div class="why-card reveal">
+                    <div class="why-check"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="why-text" data-ar="موقعك جاهز بخلال أقل من 24 ساعة." data-en="Website ready in under 24 hours.">موقعك جاهز بخلال أقل من 24 ساعة.</div>
+                </div>
+
+                <div class="why-card reveal">
+                    <div class="why-check"><i class="fa-solid fa-gift"></i></div>
+                    <div class="why-text" data-ar="تجربة مجانية لمدة يومين كاملين." data-en="2-day free trial.">تجربة مجانية لمدة يومين كاملين.</div>
+                </div>
+
+                <div class="why-card reveal">
+                    <div class="why-check"><i class="fa-solid fa-pen-ruler"></i></div>
+                    <div class="why-text" data-ar="تعديلات مفتوحة لتتوصل للنتيجة يلي بدك ياها." data-en="Revisions until you get what you want.">تعديلات مفتوحة لتتوصل للنتيجة يلي بدك ياها.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section-padding stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label" data-ar="رضا العملاء %" data-en="Client Satisfaction %">رضا العملاء %</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label" data-ar="مدة التسليم (ساعة)" data-en="Delivery Time (Hours)">مدة التسليم (ساعة)</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label" data-ar="تصميم حديث +" data-en="Modern Designs +">تصميم حديث +</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="2">0</div>
+                    <div class="stat-label" data-ar="تجربة مجانية (أيام)" data-en="Free Trial (Days)">تجربة مجانية (أيام)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section-padding testimonials" id="testimonials">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-tag" data-ar="آراء العملاء" data-en="Testimonials">آراء العملاء</div>
+                <h2 class="section-title" data-ar="شو عم بقولوا عنا؟" data-en="What Clients Say">شو عم بقولوا عنا؟</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote" data-ar="&quot;الموقع عطى شغلي مظهر احترافي ببيض الوجه.&quot;" data-en="&quot;The website gave my company a professional look.&quot;">"الموقع عطى شغلي مظهر احترافي ببيض الوجه."</p>
+                    </div>
+                    <div class="author">
+                        <div class="author-avatar">م</div>
+                        <div class="author-info">
+                            <h4 data-ar="محمد" data-en="Mohamad">محمد</h4>
+                            <p data-ar="صاحب متجر" data-en="Store Owner">صاحب متجر</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote" data-ar="&quot;صاروا الزبائن يفهموا الخدمات قبل ما يحكونا.&quot;" data-en="&quot;Clients now understand our services before calling.&quot;">"صاروا الزبائن يفهموا الخدمات قبل ما يحكونا."</p>
+                    </div>
+                    <div class="author">
+                        <div class="author-avatar">أ</div>
+                        <div class="author-info">
+                            <h4 data-ar="أحمد" data-en="Ahmad">أحمد</h4>
+                            <p data-ar="صاحب مطعم" data-en="Restaurant Owner">صاحب مطعم</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote" data-ar="&quot;تعامل سريع والتصميم بيعقد!&quot;" data-en="&quot;Fast communication and excellent design.&quot;">"تعامل سريع والتصميم بيعقد!"</p>
+                    </div>
+                    <div class="author">
+                        <div class="author-avatar">س</div>
+                        <div class="author-info">
+                            <h4 data-ar="سارة" data-en="Sara">سارة</h4>
+                            <p data-ar="مشروع منزلي" data-en="Home Project">مشروع منزلي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section-padding faq" id="faq">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-tag" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</div>
+                <h2 class="section-title" data-ar="أسئلة بيتكرر طرحها" data-en="Frequently Asked Questions">أسئلة بيتكرر طرحها</h2>
+            </div>
+
+            <div class="faq-wrapper">
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span data-ar="قديه بياخد وقت لتسليم الموقع؟" data-en="How long does delivery take?">قديه بياخد وقت لتسليم الموقع؟</span>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-body">
+                        <p data-ar="الموقع بكون جاهز بخلال أقل من 24 ساعة فقط." data-en="The website is ready in under 24 hours.">الموقع بكون جاهز بخلال أقل من 24 ساعة فقط.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span data-ar="في مجال نعدّل على الديزاين؟" data-en="Can I request revisions?">في مجال نعدّل على الديزاين؟</span>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-body">
+                        <p data-ar="تعديلات مفتوحة حتى نتوصل للنتيجة يلي بتعجبك 100%." data-en="Unlimited revisions until you get the result you want.">تعديلات مفتوحة حتى نتوصل للنتيجة يلي بتعجبك 100%.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span data-ar="هل التجربة مجانية فعلاً؟" data-en="Is the trial free?">هل التجربة مجانية فعلاً؟</span>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-body">
+                        <p data-ar="نعم، التجربة مجانية بالكامل لمدة يومين بدون أي دفع مسبق." data-en="2-day free trial experience.">نعم، التجربة مجانية بالكامل لمدة يومين بدون أي دفع مسبق.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span data-ar="هل الموقع بيشتغل صح على الموبايل؟" data-en="Does the site work on mobile?">هل الموقع بيشتغل صح على الموبايل؟</span>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-body">
+                        <p data-ar="أكيد، الموقع متجاوب 100% وسريع جداً على كل الموبايلات والشاشات." data-en="100% responsive and ultra-fast on all mobile devices.">أكيد، الموقع متجاوب 100% وسريع جداً على كل الموبايلات والشاشات.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span data-ar="فينا نربطه مع الواتساب مباشرة؟" data-en="Can WhatsApp be linked?">فينا نربطه مع الواتساب مباشرة؟</span>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-body">
+                        <p data-ar="أكيد، منربط كل أزرار الموقع برقم الواتساب تبعك مباشرة." data-en="Yes, all call-to-action buttons directly direct clients to your WhatsApp.">أكيد، منربط كل أزرار الموقع برقم الواتساب تبعك مباشرة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2 class="cta-title" data-ar="جاهز لتحول زوارك لزبائن؟" data-en="Ready to convert visitors into clients?">جاهز لتحول زوارك لزبائن؟</h2>
+            <p class="cta-desc" data-ar="بلّش معنا هلق واحصل على نسختك التجريبية المجانية لمدة يومين." data-en="Start now and get a 2-day free trial experience.">بلّش معنا هلق واحصل على نسختك التجريبية المجانية لمدة يومين.</p>
+            <a href="https://api.whatsapp.com/send?phone=96181531914" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 16px 40px; font-size: 1.1rem;" data-ar="احصل على موقعك هلق" data-en="Get Your Website Now">
+                <span>احصل على موقعك هلق</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">LB Media</div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LB Media. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- CHATBOT WIDGET -->
+    <button class="chatbot-toggler" id="chatbotToggler" aria-label="Open Chat">
+        <i class="fa-solid fa-comments"></i>
+    </button>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chat-header">
+            <div class="chat-header-title">
+                <span class="chat-header-status"></span>
+                <span data-ar="مساعد LB Media الذكي" data-en="LB Media AI Assistant">مساعد LB Media الذكي</span>
+            </div>
+            <button class="chat-close-btn" id="chatCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg bot" data-ar="أهلاً بك بـ LB Media! 👋 أنا مساعدك الذكي. كيف فيني أساعدك اليوم بتصميم موقعك وتكبير مبيعاتك؟" data-en="Welcome to LB Media! 👋 I am your AI assistant from LB Media. How can I help you design a website to boost your sales today?">
+                أهلاً بك بـ LB Media! 👋 أنا مساعدك الذكي. كيف فيني أساعدك اليوم بتصميم موقعك وتكبير مبيعاتك؟
+            </div>
+        </div>
+        <div class="chat-quick-replies">
+            <button class="quick-btn" data-q="شو الأسعار والتكلفة؟" data-ar="💰 الأسعار والتكلفة" data-en="💰 Prices & Cost">💰 الأسعار والتكلفة</button>
+            <button class="quick-btn" data-q="قديه مدة التسليم؟" data-ar="⚡ مدة التسليم" data-en="⚡ Delivery Time">⚡ مدة التسليم</button>
+            <button class="quick-btn" data-q="كيف بتشتغل التجربة المجانية؟" data-ar="🎁 التجربة المجانية" data-en="🎁 Free Trial">🎁 التجربة المجانية</button>
+        </div>
+        <form class="chat-input-area" id="chatForm">
+            <input type="text" class="chat-input" id="chatInput" placeholder="اكتب سؤالك هون..." data-ar-placeholder="اكتب سؤالك هون..." data-en-placeholder="Type your question..." autocomplete="off">
+            <button type="submit" class="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // SYSTEM INSTRUCTIONS FOR CHATBOT
+        const SYSTEM_INSTRUCTION = `
+أنت المساعد الذكي الرسمي لوكالة LB Media اللبنانية المخصصة لتصميم وتطوير المواقع الإلكترونية المرتفعة التحويل والمبيعات.
+هدفك الإجابة بدقة ومرونة على أي سؤال يطرحه العميل بناءً على تفاصيل السؤال نفسه وبشكل مخصص له.
+
+تعليمات اللغة والأسلوب:
+- أجب بلغة عربية سلسة ولطيفة مائلة للعامية اللبنانية المحبوبة والمفهومة للجميع.
+- خذ في الاعتبار السؤال المطروح وأعطِ إجابة مخصصة ومفيدة له مباشرة بدلاً من تكرار الجمل الثابتة.
+
+تفاصيل الوكالة (Knowledge Base):
+- الاسم: LB Media.
+- الخدمات: تصميم وتطوير مواقع إلكترونية عصرية، صفحات هبوط، ومتاجر رقمية متوافقة 100% مع الهواتف.
+- الميزات المطلقة:
+  1. التسليم السريع: أقل من 24 ساعة.
+  2. التجربة المجانية: تجربة لمدة يومين مجاناً بدون دفع مسبق.
+  3. التعديلات: تعديلات مفتوحة حتى يرضى العميل 100%.
+  4. أداة التوليد الذكية: لدينا أداة توليد مواقع بالذكاء الاصطناعي في هذه الصفحة يمكن للعميل استخدامها لتوليد نموذج مبدئي مجاناً.
+- التوجيه دائماً: شجع العميل على تجربة أداة التوليد أو التواصل المباشر عبر الواتساب على +96181531914.
+`;
+
+        // SECURE UTILITY TO PREVENT XSS
+        function sanitizeHTML(str) {
+            const temp = document.createElement('div');
+            temp.textContent = str;
+            return temp.innerHTML;
+        }
+
+        // LOADER
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                setTimeout(() => loader.classList.add('hidden'), 300);
+            }
+        });
+
+        // NAVBAR & SCROLL PROGRESS
+        const navbar = document.getElementById('navbar');
+        const scrollProgress = document.getElementById('scrollProgress');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            if (scrollProgress) scrollProgress.style.width = scrolled + '%';
+            if (navbar) winScroll > 40 ? navbar.classList.add('scrolled') : navbar.classList.remove('scrolled');
+            if (scrollTopBtn) winScroll > 350 ? scrollTopBtn.classList.add('visible') : scrollTopBtn.classList.remove('visible');
+        });
+
+        if (scrollTopBtn) {
+            scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        // MOUSE GLOW
+        const mouseGlow = document.getElementById('mouseGlow');
+        if (mouseGlow && window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                mouseGlow.style.left = e.clientX + 'px';
+                mouseGlow.style.top = e.clientY + 'px';
+            });
+        }
+
+        // REVEAL ON SCROLL
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // FAQ ACCORDION
+        const faqHeaders = document.querySelectorAll('.faq-header');
+        faqHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const currentItem = this.parentElement;
+                const isActive = currentItem.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+                if (!isActive) currentItem.classList.add('active');
+            });
+        });
+
+        // ANIMATED COUNTERS
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let animated = false;
+        const animateCounters = () => {
+            const statsSection = document.querySelector('.stats');
+            if (!statsSection) return;
+            const pos = statsSection.getBoundingClientRect().top;
+            if (pos < window.innerHeight && !animated) {
+                statNumbers.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    let count = 0;
+                    const speed = target / 30;
+                    const updateCount = () => {
+                        count += speed;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count);
+                            setTimeout(updateCount, 30);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                });
+                animated = true;
+            }
+        };
+        window.addEventListener('scroll', animateCounters);
+
+        // MOBILE MENU TOGGLE
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => navMenu.classList.remove('active'));
+            });
+        }
+
+        // LANGUAGE TOGGLE
+        const langToggle = document.getElementById('langToggle');
+        const langText = document.getElementById('langText');
+        let currentLang = 'ar';
+
+        if (langToggle) {
+            langToggle.addEventListener('click', () => {
+                currentLang = (currentLang === 'ar') ? 'en' : 'ar';
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+                langText.innerText = (currentLang === 'ar') ? 'EN' : 'AR';
+
+                document.querySelectorAll('[data-ar]').forEach(el => {
+                    el.innerText = el.getAttribute(`data-${currentLang}`);
+                });
+
+                document.querySelectorAll('[data-ar-placeholder]').forEach(el => {
+                    el.placeholder = el.getAttribute(`data-${currentLang}-placeholder`);
+                });
+            });
+        }
+
+        // CALL CLOUDFLARE PAGES FUNCTION (SAFE JSON HANDLING)
+        async function callServerlessGenerate(promptText, systemInstruction) {
+            const response = await fetch('/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ promptText, systemInstruction })
+            });
+
+            const responseText = await response.text();
+            let data;
+
+            try {
+                data = JSON.parse(responseText);
+            } catch (e) {
+                throw new Error("السيرفر رجع رد غير صالح. تأكد من إعدادات Cloudflare ومتغير GEMINI_API_KEY.");
+            }
+
+            if (!response.ok) {
+                throw new Error(data.error || `[خطأ: ${response.status}] فشل طلب الخدمة`);
+            }
+
+            if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+                return data.candidates[0].content.parts[0].text;
+            } else {
+                throw new Error("لم يتم استلام نص صالح من الذكاء الاصطناعي");
+            }
+        }
+
+        // AI WEBSITE GENERATOR LOGIC
+        const aiPrompt = document.getElementById('aiPrompt');
+        const aiGenerateBtn = document.getElementById('aiGenerateBtn');
+        const aiStatus = document.getElementById('aiStatus');
+        const aiPreviewFrame = document.getElementById('aiPreviewFrame');
+        const aiIframe = document.getElementById('aiIframe');
+        const aiConversionBox = document.getElementById('aiConversionBox');
+
+        async function generateAiWebsite() {
+            const promptText = aiPrompt.value.trim();
+            if (!promptText) {
+                aiStatus.innerText = currentLang === 'ar' ? "يرجى كتابة وصف لموقعك أولاً!" : "Please write a description first!";
+                aiStatus.style.color = "#EF4444";
+                return;
+            }
+
+            aiStatus.innerText = currentLang === 'ar' ? "عم نبني النموذج بالذكاء الاصطناعي... طول بالك بضع ثواني ⚡" : "Generating website preview with AI... Please wait ⚡";
+            aiStatus.style.color = "var(--primary)";
+            aiGenerateBtn.disabled = true;
+            aiGenerateBtn.style.opacity = "0.7";
+
+            const websiteSystemPrompt = "You are an expert web developer. Create a clean single-page HTML website with embedded CSS based on the user request. Return ONLY raw HTML code. Do NOT wrap inside markdown blocks (no ```html or ```).";
+
+            try {
+                let generatedHtml = await callServerlessGenerate(promptText, websiteSystemPrompt);
+
+                // Clean markdown code blocks if any remain
+                generatedHtml = generatedHtml.replace(/```html/gi, '').replace(/```/g, '').trim();
+
+                // Load generated HTML into iframe
+                aiIframe.srcdoc = generatedHtml;
+                
+                aiPreviewFrame.style.display = "block";
+                aiConversionBox.style.display = "block";
+                aiStatus.innerText = currentLang === 'ar' ? "تم توليد النموذج المبدئي بنجاح! 🎉" : "Prototype generated successfully! 🎉";
+                aiStatus.style.color = "#10B981";
+
+            } catch (err) {
+                console.error("AI Generation Error:", err);
+                aiStatus.innerText = (currentLang === 'ar' ? "فشل التوليد: " : "Generation error: ") + err.message;
+                aiStatus.style.color = "#EF4444";
+            } finally {
+                aiGenerateBtn.disabled = false;
+                aiGenerateBtn.style.opacity = "1";
+            }
+        }
+
+        aiGenerateBtn.addEventListener('click', generateAiWebsite);
+
+        // LB MEDIA AI CHATBOT ENGINE
+        const chatbotToggler = document.getElementById('chatbotToggler');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const chatCloseBtn = document.getElementById('chatCloseBtn');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatbotToggler.addEventListener('click', () => chatbotContainer.classList.toggle('active'));
+        chatCloseBtn.addEventListener('click', () => chatbotContainer.classList.remove('active'));
+
+        async function fetchChatbotResponse(userText) {
+            try {
+                const botText = await callServerlessGenerate(userText, SYSTEM_INSTRUCTION);
+                return botText;
+            } catch (error) {
+                console.error("Chatbot Error:", error);
+                return currentLang === 'ar'
+                    ? "تكرم عينك! فيك تجرّب أداة توليد المواقع مجاناً فوق، أو تحكينا مباشرة على الواتساب: https://wa.me/96181531914"
+                    : "You can try our AI Website Generator tool on this page for free, or contact us directly on WhatsApp: https://wa.me/96181531914";
+            }
+        }
+
+        const addMessage = (text, sender) => {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('chat-msg', sender);
+            msgDiv.innerHTML = sanitizeHTML(text);
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msgDiv;
+        };
+
+        const handleUserMessage = async (text) => {
+            addMessage(text, 'user');
+            const typingMsg = addMessage(currentLang === 'ar' ? "عم نفكر بالإجابة..." : "Thinking...", 'bot');
+
+            const botReply = await fetchChatbotResponse(text);
+            typingMsg.innerHTML = sanitizeHTML(botReply);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            chatInput.value = '';
+            handleUserMessage(text);
+        });
+
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const q = this.getAttribute('data-q');
+                handleUserMessage(q);
+            });
+        });
+    </script>
+</body>
+</html>
