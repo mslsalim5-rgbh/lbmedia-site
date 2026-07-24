@@ -1345,18 +1345,24 @@
             try {
                 data = JSON.parse(responseText);
             } catch (e) {
-                throw new Error("السيرفر رجع رد غير صالح. تأكد من إعدادات Cloudflare ومتغير GEMINI_API_KEY.");
+                const snippet = responseText.substring(0, 300);
+                throw new Error(`[حالة: ${response.status}] السيرفر رجع رد غير صالح (مش JSON). أول جزء من الرد: ${snippet}`);
             }
 
             if (!response.ok) {
                 let detail;
-                try { detail = JSON.stringify(data); } catch (e2) { detail = String(data); }
+                try {
+                    detail = JSON.stringify(data);
+                } catch (e2) {
+                    detail = String(data);
+                }
                 throw new Error(`[خطأ: ${response.status}] ${detail}`);
+            }
 
             if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
                 return data.candidates[0].content.parts[0].text;
             } else {
-                throw new Error("لم يتم استلام نص صالح من الذكاء الاصطناعي");
+                throw new Error("لم يتم استلام نص صالح من الذكاء الاصطناعي. الرد الكامل: " + JSON.stringify(data).substring(0, 300));
             }
         }
 
@@ -1467,4 +1473,4 @@
         });
     </script>
 </body>
-</html>
+                            </html>
